@@ -105,6 +105,14 @@ function Portfolio() {
           <article key={project.id}>
             <div className="project-preview">
               <span>{project.id}</span>
+              <img
+                key={project.image}
+                src={project.image}
+                alt={project.car}
+                loading="lazy"
+                onLoad={event => { event.currentTarget.hidden = false }}
+                onError={event => { event.currentTarget.hidden = true }}
+              />
               <span>{project.note}</span>
             </div>
             <div className="project-caption">

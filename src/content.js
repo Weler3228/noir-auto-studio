@@ -60,10 +60,10 @@ export const portfolio = {
   eyebrow: 'Realizacje',
   title: 'Wybrane projekty',
   projects: [
-    { id: '01', car: 'Porsche 911 Carrera', service: 'Korekta dwuetapowa + ceramika 5-letnia', year: 2025, note: 'Lakier' },
-    { id: '02', car: 'BMW M3 Touring', service: 'Folia ochronna PPF Full Front', year: 2025, note: 'Przód auta' },
-    { id: '03', car: 'Audi RS6 Avant', service: 'Pełna ochrona PPF + pielęgnacja wnętrza', year: 2024, note: 'Nadwozie i wnętrze' },
-    { id: '04', car: 'Mercedes-AMG G63', service: 'Powłoka ceramiczna + detale wnętrza', year: 2024, note: 'Lakier i wnętrze' },
+    { id: '01', car: 'Porsche 911 GT3 RS', image: '/projects/porsche-911.jpg', service: 'Korekta dwuetapowa + ceramika 5-letnia', year: 2025, note: 'Lakier' },
+    { id: '02', car: 'BMW M3 (F80)', image: '/projects/bmw-m3.jpg', service: 'Folia ochronna PPF Full Front', year: 2025, note: 'Przód auta' },
+    { id: '03', car: 'Audi RS6 Avant', image: '/projects/audi-rs6.jpg', service: 'Pełna ochrona PPF + pielęgnacja wnętrza', year: 2024, note: 'Nadwozie i wnętrze' },
+    { id: '04', car: 'Mercedes-AMG G63', image: '/projects/mercedes-amg-g63.jpg', service: 'Powłoka ceramiczna + detale wnętrza', year: 2024, note: 'Lakier i wnętrze' },
   ],
 }
 
@@ -96,7 +96,7 @@ export const contact = {
   model: 'Model auta',
   message: 'Wiadomość',
   submit: 'Wyślij zapytanie',
-  success: 'Formularz wypełniono poprawnie. Wysyłka jest wyłączona. Aby umówić wizytę, zadzwoń lub napisz e-mail.',
+  success: 'Dziękujemy. Zapytanie zostało zapisane — skontaktujemy się wkrótce.',
 }
 
 export const copyright = '© 2026 Noir Auto Studio. Wszelkie prawa zastrzeżone.'
