@@ -15,6 +15,8 @@
   --lg: 26px;
   --xl: 36px;
   --section: clamp(48px, 7vh, 96px);
+  --services-space: clamp(64px, 10vw, 128px);
+  --card-padding: clamp(20px, 3vw, 32px);
   --title: clamp(4rem, 8.6vw, 7.5rem);
   --tracking: .13em;
   --tight: -.065em;
@@ -157,7 +159,66 @@ h1::after { content: ''; display: inline-block; width: .1em; height: .1em; backg
   font-weight: 600;
 }
 
+.services {
+  padding-block: var(--services-space);
+  scroll-margin-top: var(--header);
+}
+
+.services h2 {
+  margin: var(--md) 0 var(--xl);
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: var(--tight);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--md);
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md);
+  padding: var(--card-padding);
+  background: var(--panel);
+  border: var(--line);
+  transition: border-color 160ms ease;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.service-card:hover { border: var(--outline) }
+.service-card .button { color: var(--white) }
+
+.service-card h3 {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  letter-spacing: var(--tight);
+  line-height: 1.2;
+}
+
+.service-card ul {
+  display: grid;
+  gap: var(--xs);
+  padding: 0 0 var(--sm) var(--md);
+}
+
+.service-price {
+  margin-top: auto;
+  padding-top: var(--md);
+  border-top: var(--line);
+  color: var(--accent);
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: var(--tight);
+}
+
 @media (width < 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr) }
   :root { --header: 72px }
   .bar { gap: var(--sm) }
   .booking { margin-left: auto; order: 0 }
@@ -188,6 +249,7 @@ h1::after { content: ''; display: inline-block; width: .1em; height: .1em; backg
 }
 
 @media (width < 640px) {
+  .services-grid { grid-template-columns: 1fr }
   :root {
     --header: 64px;
     --title: clamp(2rem, 12.6vw, 4.5rem);

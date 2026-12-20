@@ -26,3 +26,32 @@ export const hero = {
     { value: '100%', label: 'satysfakcji' },
   ],
 }
+
+export const servicesHeading = { eyebrow: 'Usługi', title: 'Pakiety detailingu' }
+
+export const services = [
+  {
+    id: 'korekta',
+    title: 'Korekta lakieru',
+    description: 'Usuwamy rysy, hologramy i matowienie. Przywracamy głębię i lustro lakieru.',
+    features: ['Ocena stanu lakieru', 'Korekta jedno- lub dwuetapowa', 'Zabezpieczenie powierzchni'],
+    price: 'od 1200 zł',
+    cta: 'Umów wizytę',
+  },
+  {
+    id: 'ceramika',
+    title: 'Powłoka ceramiczna',
+    description: 'Trwała ochrona lakieru na lata. Hydrofobowość, połysk i odporność na zabrudzenia.',
+    features: ['Przygotowanie i dekontaminacja', 'Powłoka ceramiczna 5-letnia', 'Pielęgnacja po aplikacji'],
+    price: 'od 2800 zł',
+    cta: 'Umów wizytę',
+  },
+  {
+    id: 'ppf',
+    title: 'Folia ochronna PPF',
+    description: 'Bezbarwna folia chroniąca lakier przed kamieniami, zarysowaniami i owadami.',
+    features: ['Folia premium self-healing', 'Precyzyjny montaż bez cięcia', 'Ochrona przodu i progów'],
+    price: 'od 4500 zł',
+    cta: 'Umów wizytę',
+  },
+]

@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react'
-import { nav, cta, hero } from './content.js'
+import { nav, cta, hero, services, servicesHeading } from './content.js'
 
 function Header() {
   const [open, setOpen] = useState(false)
@@ -66,6 +66,25 @@ export default function App() {
     <div id="top" lang="pl">
       <Header />
       <Hero />
+      <section id="uslugi" className="services">
+        <div className="container">
+          <p className="eyebrow">{servicesHeading.eyebrow}</p>
+          <h2>{servicesHeading.title}</h2>
+          <div className="services-grid">
+            {services.map(service => (
+              <article key={service.id} className="service-card">
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+                <ul>
+                  {service.features.map(feature => <li key={feature}>{feature}</li>)}
+                </ul>
+                <p className="service-price">{service.price}</p>
+                <a className="button" href={cta.href}>{service.cta}</a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   )
 }
