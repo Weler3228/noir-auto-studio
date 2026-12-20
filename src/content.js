@@ -55,3 +55,48 @@ export const services = [
     cta: 'Umów wizytę',
   },
 ]
+
+export const portfolio = {
+  eyebrow: 'Realizacje',
+  title: 'Wybrane projekty',
+  projects: [
+    { id: '01', car: 'Porsche 911 Carrera', service: 'Korekta dwuetapowa + ceramika 5-letnia', year: 2025, note: 'Lakier' },
+    { id: '02', car: 'BMW M3 Touring', service: 'Folia ochronna PPF Full Front', year: 2025, note: 'Przód auta' },
+    { id: '03', car: 'Audi RS6 Avant', service: 'Pełna ochrona PPF + pielęgnacja wnętrza', year: 2024, note: 'Nadwozie i wnętrze' },
+    { id: '04', car: 'Mercedes-AMG G63', service: 'Powłoka ceramiczna + detale wnętrza', year: 2024, note: 'Lakier i wnętrze' },
+  ],
+}
+
+export const pricing = {
+  eyebrow: 'Cennik',
+  title: 'Orientacyjne ceny',
+  columns: ['Usługa', 'Hatchback/Sedan', 'SUV/Kombi'],
+  rows: [
+    ['Korekta lakieru (1-etapowa)', 'od 1200 zł', 'od 1500 zł'],
+    ['Korekta lakieru (2-etapowa)', 'od 1800 zł', 'od 2200 zł'],
+    ['Powłoka ceramiczna (3 lata)', 'od 2200 zł', 'od 2600 zł'],
+    ['Powłoka ceramiczna (5 lat)', 'od 2800 zł', 'od 3400 zł'],
+    ['Folia PPF (Full Front)', 'od 4500 zł', 'od 5200 zł'],
+    ['Pielęgnacja wnętrza', 'od 600 zł', 'od 800 zł'],
+  ],
+  note: 'Ceny mają charakter orientacyjny. Ostateczna wycena po oględzinach auta.',
+}
+
+export const contact = {
+  eyebrow: 'Kontakt',
+  title: 'Umów wizytę',
+  description: 'Opisz stan auta i napisz, jaka usługa Cię interesuje. Dobierzemy pakiet i ustalimy termin wizyty.',
+  phone: '+48 500 000 000',
+  email: 'kontakt@noirautostudio.pl',
+  address: 'ul. Przykładowa 12, Poznań',
+  weekdays: 'Pn–Pt: 09:00–18:00',
+  saturday: 'Sb: 10:00–14:00',
+  name: 'Imię',
+  tel: 'Telefon',
+  model: 'Model auta',
+  message: 'Wiadomość',
+  submit: 'Wyślij zapytanie',
+  success: 'Formularz wypełniono poprawnie. Wysyłka jest wyłączona. Aby umówić wizytę, zadzwoń lub napisz e-mail.',
+}
+
+export const copyright = '© 2026 Noir Auto Studio. Wszelkie prawa zastrzeżone.'
