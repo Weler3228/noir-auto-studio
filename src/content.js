@@ -1,11 +1,11 @@
 ﻿export const lang = 'pl'
 
 export const nav = {
-  brand: 'NOIR AUTO STUDIO',
+  brand: 'NOIR', descriptor: 'AUTO STUDIO',
   menu: 'Menu główne',
   links: [
     { label: 'Usługi', href: '#uslugi' },
-    { label: 'Realizacje', href: '#realizacje' },
+    { label: 'Galeria', href: '#realizacje' },
     { label: 'Cennik', href: '#cennik' },
     { label: 'Kontakt', href: '#kontakt' },
   ],
@@ -14,37 +14,29 @@ export const nav = {
 export const cta = { label: 'Umów wizytę', href: '#kontakt' }
 
 export const hero = {
-  eyebrow: 'Noir Auto Studio',
-  title: 'Auto detailing premium',
-  subtitle:
-    'Korekta lakieru, powłoki ceramiczne i folie ochronne PPF. Kompleksowa pielęgnacja wnętrza i nadwozia.',
-  primaryCta: cta,
-  secondaryCta: { label: 'Zobacz realizacje', href: '#realizacje' },
-  stats: [
-    { value: '12+', label: 'lat doświadczenia' },
-    { value: '500+', label: 'realizacji' },
-    { value: '100%', label: 'satysfakcji' },
-  ],
+  eyebrow: 'Studio detailingu  /  Poznań',
+  title: 'Auto\ndetailing',
+  subtitle: 'Korekta lakieru, powłoki ceramiczne i ochrona nadwozia folią PPF.',
+  primaryCta: { label: 'Poznaj usługi', href: '#uslugi' },
+  secondaryCta: { label: 'Zobacz galerię', href: '#realizacje' },
 }
 
-export const servicesHeading = { eyebrow: 'Usługi', title: 'Pakiety detailingu' }
+export const servicesHeading = 'Usługi'
 
 export const services = [
   {
     id: 'korekta',
     title: 'Korekta lakieru',
-    description: 'Usuwamy rysy, hologramy i matowienie. Przywracamy głębię i lustro lakieru.',
+    description: 'Polerowanie jedno- lub dwuetapowe usuwa drobne rysy i hologramy.',
     features: ['Ocena stanu lakieru', 'Korekta jedno- lub dwuetapowa', 'Zabezpieczenie powierzchni'],
     price: 'od 1200 zł',
-    cta: 'Umów wizytę',
   },
   {
     id: 'ceramika',
     title: 'Powłoka ceramiczna',
-    description: 'Trwała ochrona lakieru na lata. Hydrofobowość, połysk i odporność na zabrudzenia.',
+    description: 'Pięcioletnia powłoka ułatwia mycie i ogranicza osadzanie się brudu.',
     features: ['Przygotowanie i dekontaminacja', 'Powłoka ceramiczna 5-letnia', 'Pielęgnacja po aplikacji'],
     price: 'od 2800 zł',
-    cta: 'Umów wizytę',
   },
   {
     id: 'ppf',
@@ -52,25 +44,27 @@ export const services = [
     description: 'Bezbarwna folia chroniąca lakier przed kamieniami, zarysowaniami i owadami.',
     features: ['Folia premium self-healing', 'Precyzyjny montaż bez cięcia', 'Ochrona przodu i progów'],
     price: 'od 4500 zł',
-    cta: 'Umów wizytę',
   },
 ]
 
 export const portfolio = {
-  eyebrow: 'Realizacje',
-  title: 'Wybrane projekty',
+  title: 'Galeria',
+  note: 'Zdjęcia poglądowe',
+  prev: 'Poprzednie zdjęcie',
+  next: 'Następne zdjęcie',
+  close: 'Zamknij galerię',
   projects: [
-    { id: '01', car: 'Porsche 911 GT3 RS', image: '/projects/porsche-911.jpg', service: 'Korekta dwuetapowa + ceramika 5-letnia', year: 2025, note: 'Lakier' },
-    { id: '02', car: 'BMW M3 (F80)', image: '/projects/bmw-m3.jpg', service: 'Folia ochronna PPF Full Front', year: 2025, note: 'Przód auta' },
-    { id: '03', car: 'Audi RS6 Avant', image: '/projects/audi-rs6.jpg', service: 'Pełna ochrona PPF + pielęgnacja wnętrza', year: 2024, note: 'Nadwozie i wnętrze' },
-    { id: '04', car: 'Mercedes-AMG G63', image: '/projects/mercedes-amg-g63.jpg', service: 'Powłoka ceramiczna + detale wnętrza', year: 2024, note: 'Lakier i wnętrze' },
+    { car: 'Porsche 911 GT3 RS', image: '/projects/porsche-911.jpg' },
+    { car: 'BMW M3 (F80)', image: '/projects/bmw-m3.jpg' },
+    { car: 'Mercedes-AMG G63', image: '/projects/mercedes-amg-g63.jpg' },
+    { car: 'Audi RS6 Avant', image: '/projects/audi-rs6.jpg' },
   ],
 }
 
 export const pricing = {
   eyebrow: 'Cennik',
-  title: 'Orientacyjne ceny',
-  columns: ['Usługa', 'Hatchback/Sedan', 'SUV/Kombi'],
+  title: 'Przykładowe ceny',
+  columns: ['Usługa', 'Hatchback / Sedan', 'SUV / Kombi'],
   rows: [
     ['Korekta lakieru (1-etapowa)', 'od 1200 zł', 'od 1500 zł'],
     ['Korekta lakieru (2-etapowa)', 'od 1800 zł', 'od 2200 zł'],
@@ -85,18 +79,13 @@ export const pricing = {
 export const contact = {
   eyebrow: 'Kontakt',
   title: 'Umów wizytę',
-  description: 'Opisz stan auta i napisz, jaka usługa Cię interesuje. Dobierzemy pakiet i ustalimy termin wizyty.',
-  phone: '+48 500 000 000',
-  email: 'kontakt@noirautostudio.pl',
-  address: 'ul. Przykładowa 12, Poznań',
-  weekdays: 'Pn–Pt: 09:00–18:00',
-  saturday: 'Sb: 10:00–14:00',
+  description: 'NOIR AUTO STUDIO to fikcyjna marka stworzona na potrzeby portfolio. Użyj przykładowych danych. Formularz nie wysyła ani nie zapisuje wiadomości.',
   name: 'Imię',
   tel: 'Telefon',
   model: 'Model auta',
   message: 'Wiadomość',
-  submit: 'Wyślij zapytanie',
-  success: 'Dziękujemy. Zapytanie zostało zapisane — skontaktujemy się wkrótce.',
+  submit: 'Przetestuj formularz',
+  success: 'Test zakończony. Formularz został wyczyszczony.',
 }
 
-export const copyright = '© 2026 Noir Auto Studio. Wszelkie prawa zastrzeżone.'
+export const copyright = 'NOIR AUTO STUDIO — fikcyjny projekt portfolio.'

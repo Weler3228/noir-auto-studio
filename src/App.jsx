@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+﻿import { useRef, useState } from 'react'
 import {
   nav, cta, hero, services, servicesHeading, portfolio, pricing, contact, copyright,
 } from './content.js'
@@ -12,7 +12,7 @@ function Header() {
       if (event.key === 'Escape') close()
     }}>
       <div className="container bar">
-        <a className="brand" href="#top" onClick={close}>{nav.brand}</a>
+        <a className="brand" href="#top" onClick={close}>{nav.brand}<span>{nav.descriptor}</span></a>
         <a className="button booking" href={cta.href} onClick={close}>{cta.label}</a>
         <button
           className="burger"
@@ -35,9 +35,33 @@ function Header() {
   )
 }
 
+function PhotoControls({ move }) {
+  return (
+    <div className="controls">
+      {[-1, 1].map(step => (
+        <button key={step} type="button" aria-label={step < 0 ? portfolio.prev : portfolio.next}
+          onClick={() => move(step)}>
+          <svg width="26" height="20" viewBox="0 0 26 20" fill="none" aria-hidden="true">
+            <path d="M2 10h22m-8-8 8 8-8 8" stroke="currentColor" strokeWidth="1.3" />
+          </svg>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function usePhoto() {
+  const [index, select] = useState(0)
+  const count = portfolio.projects.length
+  const move = step => select(i => (i + step + count) % count)
+  return { photo: portfolio.projects[index], move, select }
+}
+
 function Hero() {
+  const { photo, move } = usePhoto()
   return (
     <main>
+      <img className="hero-photo" src={photo.image} alt="" fetchPriority="high" />
       <div className="container hero">
         <div className="intro">
           <p className="eyebrow">{hero.eyebrow}</p>
@@ -53,11 +77,10 @@ function Hero() {
             <a className="button" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
           </div>
         </div>
-        <ul className="stats">
-          {hero.stats.map(stat => (
-            <li key={stat.label}><strong>{stat.value}</strong>{stat.label}</li>
-          ))}
-        </ul>
+        <div className="hero-caption">
+          <span aria-live="polite">{photo.car}</span>
+          <PhotoControls move={move} />
+        </div>
       </div>
     </main>
   )
@@ -70,21 +93,22 @@ export default function App() {
       <Hero />
       <section id="uslugi" className="services">
         <div className="container">
-          <p className="eyebrow">{servicesHeading.eyebrow}</p>
-          <h2>{servicesHeading.title}</h2>
-          <div className="services-grid">
-            {services.map(service => (
-              <article key={service.id} className="service-card">
+          <h2 className="eyebrow">{servicesHeading}</h2>
+          {services.map(service => (
+            <details key={service.id} className="service">
+              <summary>
                 <h3>{service.title}</h3>
-                <p>{service.description}</p>
+                <span>{service.description}</span>
+                <strong>{service.price}</strong>
+              </summary>
+              <div>
                 <ul>
                   {service.features.map(feature => <li key={feature}>{feature}</li>)}
                 </ul>
-                <p className="service-price">{service.price}</p>
-                <a className="button" href={cta.href}>{service.cta}</a>
-              </article>
-            ))}
-          </div>
+                <a className="button" href={cta.href}>{cta.label}</a>
+              </div>
+            </details>
+          ))}
         </div>
       </section>
       <Portfolio />
@@ -96,33 +120,41 @@ export default function App() {
 }
 
 function Portfolio() {
+  const viewer = useRef(null)
+  const { photo, select, move } = usePhoto()
+
   return (
     <section id="realizacje" className="container block">
-      <p className="eyebrow">{portfolio.eyebrow}</p>
+      <p className="eyebrow">{portfolio.note}</p>
       <h2>{portfolio.title}</h2>
       <div className="projects">
-        {portfolio.projects.map(project => (
-          <article key={project.id}>
-            <div className="project-preview">
-              <span>{project.id}</span>
-              <img
-                key={project.image}
-                src={project.image}
-                alt={project.car}
-                loading="lazy"
-                onLoad={event => { event.currentTarget.hidden = false }}
-                onError={event => { event.currentTarget.hidden = true }}
-              />
-              <span>{project.note}</span>
-            </div>
-            <div className="project-caption">
-              <h3>{project.car}</h3>
-              <time>{project.year}</time>
-            </div>
-            <p>{project.service}</p>
-          </article>
+        {portfolio.projects.map((project, index) => (
+          <button key={project.image} aria-haspopup="dialog" onClick={() => {
+            select(index)
+            viewer.current.showModal()
+          }}>
+            <span className="project-preview">
+              <img src={project.image} alt="" loading="lazy" decoding="async" />
+            </span>
+            {project.car}
+          </button>
         ))}
       </div>
+      <dialog ref={viewer} aria-label={portfolio.title} onKeyDown={event => {
+        if (event.key === 'ArrowLeft') move(-1)
+        if (event.key === 'ArrowRight') move(1)
+      }}>
+        <button className="close" aria-label={portfolio.close} onClick={() => viewer.current.close()}>
+          <svg width="24" height="24" aria-hidden="true">
+            <path d="M3 3l18 18M3 21 21 3" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+        </button>
+        <img src={photo.image} alt={photo.car} />
+        <div className="hero-caption">
+          <span aria-live="polite">{photo.car}</span>
+          <PhotoControls move={move} />
+        </div>
+      </dialog>
     </section>
   )
 }
@@ -156,6 +188,7 @@ function Contact() {
 
   function handleSubmit(event) {
     event.preventDefault()
+    event.currentTarget.reset()
     setSubmitted(true)
   }
 
@@ -165,16 +198,10 @@ function Contact() {
         <p className="eyebrow">{contact.eyebrow}</p>
         <h2>{contact.title}</h2>
         <p className="subtitle">{contact.description}</p>
-        <address>
-          <a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a>
-          <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          <p>{contact.address}</p>
-          <p>{contact.weekdays}<br />{contact.saturday}</p>
-        </address>
       </div>
-      <form onSubmit={handleSubmit} onChange={() => setSubmitted(false)}>
-        <label>{contact.name}<input name="name" autoComplete="given-name" required /></label>
-        <label>{contact.tel}<input name="phone" type="tel" autoComplete="tel" required /></label>
+      <form autoComplete="off" onSubmit={handleSubmit} onChange={() => setSubmitted(false)}>
+        <label>{contact.name}<input name="name" required /></label>
+        <label>{contact.tel}<input name="phone" type="tel" pattern="(?:[+ ]*[0-9]){7,15} *" required /></label>
         <label>{contact.model}<input name="model" required /></label>
         <label>{contact.message}<textarea name="message" rows={4} required /></label>
         <button type="submit" className="button primary">{contact.submit}</button>
@@ -189,7 +216,7 @@ function Footer() {
     <footer>
       <div className="container">
         <div className="footer-row">
-          <a className="brand" href="#top">{nav.brand}</a>
+          <a className="brand" href="#top">{nav.brand}<span>{nav.descriptor}</span></a>
           <ul>
             {nav.links.map(link => (
               <li key={link.href}><a href={link.href}>{link.label}</a></li>

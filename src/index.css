@@ -1,15 +1,15 @@
 ﻿:root {
-  --bg: #0a0a0a;
+  --bg: #0b0c0d;
   --panel: #111;
   --preview: #141414;
-  --photo-shade: rgb(0 0 0 / 65%);
-  --white: #fff;
+  --opaque: #000;
+  --white: #f3f2ee;
   --muted: #b3b3b3;
-  --accent: #f3f4f6;
+  --accent: #c8b598;
   --line: 1px solid #292929;
   --outline: 1px solid #505050;
-  --width: 1280px;
-  --edge: clamp(16px, 4vw, 48px);
+  --width: 1560px;
+  --edge: clamp(18px, 6vw, 96px);
   --header: 80px;
   --xs: 6px;
   --sm: 12px;
@@ -17,12 +17,13 @@
   --lg: 26px;
   --xl: 36px;
   --section: clamp(48px, 7vh, 96px);
+  --logo-gap: .35em;
   --services-space: clamp(64px, 10vw, 128px);
-  --card-padding: clamp(20px, 3vw, 32px);
-  --title: clamp(4rem, 8.6vw, 7.5rem);
+
+  --title: clamp(4rem, 9.5vw, 10rem);
   --tracking: .13em;
   --tight: -.065em;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: Arial, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--white);
   background: var(--bg);
 }
@@ -47,7 +48,7 @@ header {
   border-bottom: var(--line);
 }
 
-.bar, nav, .actions, .eyebrow, .stats li {
+.bar, nav, .actions, .eyebrow, .hero-caption, .controls {
   display: flex;
   align-items: center;
 }
@@ -58,10 +59,13 @@ header {
 }
 
 .brand {
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: var(--tracking);
+  display: inline-grid;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -.055em;
 }
+.brand span { font-size: .26em; letter-spacing: .19em; text-align: center; margin-top: var(--logo-gap) }
 
 nav, .eyebrow {
   text-transform: uppercase;
@@ -82,7 +86,7 @@ nav a:hover { color: var(--white) }
   min-height: 54px;
   padding-inline: var(--lg);
   border: var(--outline);
-  border-radius: 4px;
+  transition: background .2s, border-color .2s;
   font-size: 15px;
   font-weight: 600;
 }
@@ -103,35 +107,58 @@ nav a:hover { color: var(--white) }
 .button:hover { border-color: var(--white) }
 .primary:hover { background: var(--white); border-color: var(--white) }
 
-main {
-  background: radial-gradient(ellipse at 82% 38%, #1b1c20, var(--panel) 34%, var(--bg) 68%);
+main { position: relative; isolation: isolate; overflow: hidden; border-bottom: var(--line) }
+.hero-photo {
+  position: absolute;
+  z-index: -1;
+  width: 110%;
+  height: 100%;
+  left: 23%;
+  object-fit: cover;
+  object-position: 35% 50%;
+  filter: grayscale(1) contrast(1.16);
+  mask-image: linear-gradient(to right, transparent 6%, var(--opaque) 34%),
+    linear-gradient(to bottom, transparent, var(--opaque) 30% 63%, transparent 99%);
+  mask-composite: intersect;
 }
-
 .hero {
-  min-height: 92vh;
-  min-height: 92svh;
+  min-height: clamp(620px, calc(100svh - var(--header)), 960px);
   display: flex;
   flex-direction: column;
 }
+.hero .subtitle { max-width: min(36vw, 39ch) }
+.hero-caption {
+  gap: var(--lg);
+  padding-bottom: var(--lg);
+  font-size: 12px;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+.hero-caption::after { content: ''; flex: 1; border-top: var(--outline) }
+.controls { order: 1; gap: var(--sm) }
+button { font: inherit; color: inherit; background: transparent; padding: 0; border: 0; cursor: pointer }
+.controls button { display: grid; place-items: center; width: 44px; height: 44px }
+.controls button:first-child { transform: rotate(180deg) }
+.controls button:hover { color: var(--accent) }
+.actions .button:last-child { border: 0; border-bottom: var(--outline); padding: 0; min-height: 36px }
+.actions .button:last-child:hover { border-color: var(--white) }
 
 .intro { margin-block: auto; padding-block: var(--section) }
-.eyebrow { gap: var(--sm); color: var(--muted) }
+.eyebrow { gap: var(--sm); color: var(--accent) }
 .eyebrow::before {
   content: '';
   width: var(--xl);
   height: 1px;
-  background: var(--outline);
+  background: var(--accent);
 }
 
 h1 {
   margin-block: var(--lg);
   font-size: var(--title);
-  line-height: .98;
+  line-height: .87; font-weight: 500;
   letter-spacing: var(--tight);
   white-space: pre-line;
 }
-
-h1::after { content: ''; display: inline-block; width: .1em; height: .1em; background: var(--white) }
 
 .subtitle {
   max-width: 56ch;
@@ -140,84 +167,61 @@ h1::after { content: ''; display: inline-block; width: .1em; height: .1em; backg
   color: var(--muted);
 }
 
-.actions { gap: var(--sm); margin-top: var(--xl) }
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: var(--line);
-  padding: var(--xl) 0;
-  list-style: none;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.stats li { gap: var(--md) }
-.stats li + li { border-left: var(--line); padding-left: var(--edge) }
-.stats strong {
-  font-size: clamp(1.6rem, 3.2vw, 3rem);
-  letter-spacing: var(--tight);
-  line-height: 1.1;
-  color: var(--white);
-  font-weight: 600;
-}
+.actions { gap: var(--lg); margin-top: var(--xl) }
 
 .services {
   padding-block: var(--services-space);
   scroll-margin-top: var(--header);
 }
 
-.services h2, .block h2 {
+.block h2 {
   margin: var(--md) 0 var(--xl);
   font-size: clamp(2rem, 5vw, 4rem);
   line-height: 1.05;
   letter-spacing: var(--tight);
 }
 
-.services-grid {
+.services h2 { margin: 0 0 var(--xl) }
+.service { border-top: var(--line) }
+.service:last-child { border-bottom: var(--line) }
+.service summary, .service > div {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--md);
-}
-
-.service-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--md);
-  padding: var(--card-padding);
-  background: var(--panel);
-  border: var(--line);
-  transition: border-color 160ms ease;
+  grid-template-columns: 2fr 1.65fr 1fr auto;
+  align-items: center;
+  gap: var(--lg);
   color: var(--muted);
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.55;
 }
-
-.service-card:hover { border: var(--outline) }
-.service-card .button { color: var(--white) }
-
-.service-card h3 {
+.service summary { cursor: pointer; list-style: none; padding-block: var(--xl) }
+.service summary::-webkit-details-marker { display: none }
+.service h3 {
   margin: 0;
   color: var(--white);
-  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
-  letter-spacing: var(--tight);
-  line-height: 1.2;
+  font-size: clamp(24px, 3.2vw, 52px);
+  letter-spacing: -.05em;
+  font-weight: 400;
+  line-height: 1.1;
+  transition: color .2s;
 }
-
-.service-card ul {
-  display: grid;
-  gap: var(--xs);
-  padding: 0 0 var(--sm) var(--md);
+.service summary:hover h3, .service[open] h3 { color: var(--accent) }
+.service strong { text-align: right; color: var(--accent); font-size: clamp(16px, 1.6vw, 26px); font-weight: 400 }
+.service summary::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,
+              linear-gradient(currentColor,currentColor) center/1px 100% no-repeat;
 }
-
-.service-price {
-  margin-top: auto;
-  padding-top: var(--md);
-  border-top: var(--line);
-  color: var(--accent);
-  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-  font-weight: 600;
-  letter-spacing: var(--tight);
+.service[open] summary::after { background-size: 100% 1px, 0 0 }
+.service > div { padding-bottom: var(--xl) }
+.service ul { grid-column: 2; padding: 0; list-style: none }
+.service .button { grid-column: 3 / -1; justify-self: end; color: var(--white) }
+@media (width < 900px) {
+  .service summary, .service > div { grid-template-columns: 1fr auto; gap: var(--sm) }
+  .service summary span, .service ul, .service .button { grid-column: 1 / -1; justify-self: start }
+  .service strong { text-align: left }
+  .service summary::after { grid-area: 1 / 2 }
 }
 
 .block {
@@ -231,68 +235,58 @@ h1::after { content: ''; display: inline-block; width: .1em; height: .1em; backg
   gap: var(--xl) var(--md);
 }
 
-.project-preview, .project-caption, .footer-row {
+.footer-row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: var(--sm);
 }
-
+.projects { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--xl) var(--lg) }
+.projects button {
+  grid-column: span 3;
+  text-align: left;
+  font-size: clamp(18px, 1.65vw, 26px);
+  letter-spacing: -.035em;
+}
 .project-preview {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  padding: var(--card-padding);
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1.55;
+  margin-bottom: var(--sm);
   background: var(--preview);
-  border: var(--line);
-  color: var(--muted);
-  text-transform: uppercase;
-  font-size: 11px;
-  letter-spacing: var(--tracking);
 }
-
-.project-preview span:first-child {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  letter-spacing: var(--tight);
-  font-weight: 300;
-  line-height: 1;
-}
-
-.projects article:hover .project-preview { border: var(--outline) }
-
+.projects button:is(:nth-child(2), :nth-child(3)) { grid-column: span 2 }
+.projects button:is(:nth-child(2), :nth-child(3)) .project-preview { aspect-ratio: 1 }
 .project-preview img {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
-  aspect-ratio: 16 / 10;
   object-fit: cover;
-  object-position: center;
+  filter: grayscale(1);
+  transition: transform .45s, filter .45s;
 }
-
-.project-preview span:last-child { align-self: flex-end }
-
-.project-preview img:not([hidden]) + span {
-  position: absolute;
-  inset: auto 0 0;
-  padding: var(--section) var(--card-padding) var(--card-padding);
-  text-align: right;
+.projects button:is(:hover, :focus-visible) img { transform: scale(1.025); filter: grayscale(.25) }
+html:has(dialog[open]) { overflow: hidden }
+dialog {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: var(--sm) var(--edge);
+  background: var(--bg);
   color: var(--white);
-  background: linear-gradient(transparent, var(--photo-shade));
+  border: none;
 }
-.project-caption { margin: var(--md) 0 var(--xs) }
-.project-caption h3 {
-  margin: 0;
-  font-size: clamp(1.2rem, 2vw, 1.65rem);
-  letter-spacing: var(--tight);
-}
+dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--sm) }
+dialog img { width: 100%; height: 100%; min-height: 0; object-fit: contain }
+.close { justify-self: end; width: 44px; height: 44px }
 
-.projects article, .price-note, footer, .contact form {
+.price-note, footer, .contact form {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.6;
 }
 
-.project-caption h3, footer .brand, footer a:hover, .contact a:hover { color: var(--white) }
+footer .brand, footer a:hover { color: var(--white) }
 
 .prices {
   width: 100%;
@@ -313,21 +307,12 @@ h1::after { content: ''; display: inline-block; width: .1em; height: .1em; backg
 .price-note { margin-top: var(--md) }
 
 .contact { column-gap: var(--services-space) }
-.contact address, .contact form, .contact label {
+.contact form, .contact label {
   display: grid;
   gap: var(--md);
   align-content: start;
 }
 
-.contact address {
-  margin-top: var(--xl);
-  justify-items: start;
-  font-style: normal;
-  line-height: 1.6;
-  color: var(--muted);
-}
-
-.contact a { color: var(--accent); font-size: 1.125rem }
 .contact label { gap: var(--xs) }
 .contact :is(input, textarea) {
   width: 100%;
@@ -361,7 +346,6 @@ footer { border-top: var(--line); padding-block: var(--xl) }
 
 @media (width < 1024px) {
   .contact { grid-template-columns: 1fr }
-  .services-grid { grid-template-columns: repeat(2, 1fr) }
   :root { --header: 72px }
   .bar { gap: var(--sm) }
   .booking { margin-left: auto; order: 0 }
@@ -388,11 +372,17 @@ footer { border-top: var(--line); padding-block: var(--xl) }
   }
   nav.open { display: grid }
   nav a { padding-block: var(--md); color: var(--white) }
-  .stats li { align-items: start; flex-direction: column; gap: var(--xs) }
+}
+
+@media (width < 900px) {
+  .hero { min-height: clamp(750px, 92svh, 960px); justify-content: space-between }
+  .intro { margin: 0; padding-block: var(--xl) }
+  .hero .subtitle { max-width: 37ch }
+  .hero-photo { left: 0; bottom: 0; width: 100%; height: 56%; object-position: center; mask-image: linear-gradient(transparent 8%, var(--opaque) 35% 60%, transparent 97%) }
 }
 
 @media (width < 640px) {
-  .projects { grid-template-columns: 1fr }
+  .projects { display: flex; flex-direction: column }
   .prices { font-size: 14px }
   .prices thead { font-size: 12px }
   .prices :is(th, td):not(:first-child) {
@@ -400,10 +390,10 @@ footer { border-top: var(--line); padding-block: var(--xl) }
     width: 28%;
   }
   .prices th { overflow-wrap: anywhere }
+  .prices thead th { font-size: 12px; text-wrap: balance }
   .prices td { white-space: nowrap }
   .footer-row { flex-direction: column }
   .footer-row ul { column-gap: var(--sm) }
-  .services-grid { grid-template-columns: 1fr }
   :root {
     --header: 64px;
     --title: clamp(2rem, 12.6vw, 4.5rem);
@@ -412,13 +402,21 @@ footer { border-top: var(--line); padding-block: var(--xl) }
     --tracking: .08em;
   }
   .bar { gap: var(--xs) }
-  .brand { font-size: clamp(10px, 3vw, 14px) }
-  .booking { padding-inline: var(--xs); font-size: 12px }
-  .actions { display: grid }
-  .stats { font-size: 12px; grid-template-columns: 1.3fr 1fr 1fr }
-  .stats li + li { padding-left: var(--sm) }
+  .brand { font-size: 27px }
+  .booking { padding-inline: var(--sm); font-size: 12px }
+  .actions .button { padding-inline: var(--sm); font-size: 13px; gap: var(--xs); min-height: 46px }
+  .hero-caption { gap: var(--sm); padding-bottom: var(--sm); font-size: 10px }
+  .hero-photo { height: 49%; max-height: 100vw }
+  h1 { font-size: min(18vw, 82px) }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro { animation: enter .55s ease-out }
+  @keyframes enter { from { opacity: 0; transform: translateY(var(--sm)) } }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
+  * { transition: none !important }
+  .projects button:is(:hover, :focus-visible) img { transform: none }
 }
