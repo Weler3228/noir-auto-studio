@@ -1,4 +1,6 @@
-﻿export const nav = {
+﻿export const lang = 'pl'
+
+export const nav = {
   brand: 'NOIR AUTO STUDIO',
   menu: 'Menu główne',
   links: [
@@ -13,8 +15,9 @@ export const cta = { label: 'Umów wizytę', href: '#kontakt' }
 
 export const hero = {
   eyebrow: 'Noir Auto Studio',
-  title: 'Auto detailing\npremium',
-  subtitle: 'Korekta lakieru, powłoki ceramiczne i folie ochronne PPF. Kompleksowa pielęgnacja wnętrza i nadwozia.',
+  title: 'Auto detailing premium',
+  subtitle:
+    'Korekta lakieru, powłoki ceramiczne i folie ochronne PPF. Kompleksowa pielęgnacja wnętrza i nadwozia.',
   primaryCta: cta,
   secondaryCta: { label: 'Zobacz realizacje', href: '#realizacje' },
   stats: [

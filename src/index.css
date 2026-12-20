@@ -2,8 +2,8 @@
   --bg: #0a0a0a;
   --panel: #111;
   --white: #fff;
-  --muted: #a1a1a1;
-  --accent: #8aa4ff;
+  --muted: #b3b3b3;
+  --accent: #f3f4f6;
   --line: 1px solid #292929;
   --outline: 1px solid #505050;
   --width: 1280px;
@@ -96,7 +96,7 @@ nav a:hover { color: var(--white) }
 }
 
 .button:hover { border-color: var(--white) }
-.primary:hover { background: var(--white) }
+.primary:hover { background: var(--white); border-color: var(--white) }
 
 main {
   background: radial-gradient(ellipse at 82% 38%, #1b1c20, var(--panel) 34%, var(--bg) 68%);
@@ -110,12 +110,12 @@ main {
 }
 
 .intro { margin-block: auto; padding-block: var(--section) }
-.eyebrow { gap: var(--sm); color: var(--accent) }
+.eyebrow { gap: var(--sm); color: var(--muted) }
 .eyebrow::before {
   content: '';
   width: var(--xl);
   height: 1px;
-  background: currentColor;
+  background: var(--outline);
 }
 
 h1 {
@@ -126,7 +126,7 @@ h1 {
   white-space: pre-line;
 }
 
-h1::after { content: ''; display: inline-block; width: .1em; height: .1em; background: var(--accent) }
+h1::after { content: ''; display: inline-block; width: .1em; height: .1em; background: var(--white) }
 
 .subtitle {
   max-width: 56ch;
