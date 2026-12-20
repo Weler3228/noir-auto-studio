@@ -6,7 +6,7 @@ A premium automotive detailing website concept for a fictional studio in Poznań
 
 ## Features
 
-- Cinematic hero section with an interactive image slider
+- Cinematic hero with a static Porsche 911 GT3 RS background photo
 - Expandable service descriptions and pricing
 - Asymmetrical automotive gallery with fullscreen viewing and keyboard navigation
 - Responsive layouts and subtle animations

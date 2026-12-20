@@ -15,6 +15,7 @@
   --sm: 12px;
   --md: 18px;
   --lg: 26px;
+  --hero-bottom: 70px;
   --xl: 36px;
   --section: clamp(48px, 7vh, 96px);
   --logo-gap: .35em;
@@ -122,6 +123,7 @@ main { position: relative; isolation: isolate; overflow: hidden; border-bottom: 
   mask-composite: intersect;
 }
 .hero {
+  padding-bottom: var(--hero-bottom);
   min-height: clamp(620px, calc(100svh - var(--header)), 960px);
   display: flex;
   flex-direction: column;
@@ -375,7 +377,7 @@ footer { border-top: var(--line); padding-block: var(--xl) }
 }
 
 @media (width < 900px) {
-  .hero { min-height: clamp(750px, 92svh, 960px); justify-content: space-between }
+  .hero { min-height: clamp(750px, 92svh, 960px); padding-bottom: 0 }
   .intro { margin: 0; padding-block: var(--xl) }
   .hero .subtitle { max-width: 37ch }
   .hero-photo { left: 0; bottom: 0; width: 100%; height: 56%; object-position: center; mask-image: linear-gradient(transparent 8%, var(--opaque) 35% 60%, transparent 97%) }

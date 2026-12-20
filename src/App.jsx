@@ -58,10 +58,9 @@ function usePhoto() {
 }
 
 function Hero() {
-  const { photo, move } = usePhoto()
   return (
     <main>
-      <img className="hero-photo" src={photo.image} alt="" fetchPriority="high" />
+      <img className="hero-photo" src="/projects/porsche-911.jpg" alt="" fetchPriority="high" />
       <div className="container hero">
         <div className="intro">
           <p className="eyebrow">{hero.eyebrow}</p>
@@ -76,10 +75,6 @@ function Hero() {
             </a>
             <a className="button" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
           </div>
-        </div>
-        <div className="hero-caption">
-          <span aria-live="polite">{photo.car}</span>
-          <PhotoControls move={move} />
         </div>
       </div>
     </main>
