@@ -1,0 +1,204 @@
+﻿:root {
+  --bg: #0a0a0a;
+  --panel: #111;
+  --white: #fff;
+  --muted: #a1a1a1;
+  --accent: #8aa4ff;
+  --line: 1px solid #292929;
+  --outline: 1px solid #505050;
+  --width: 1280px;
+  --edge: clamp(16px, 4vw, 48px);
+  --header: 80px;
+  --xs: 6px;
+  --sm: 12px;
+  --md: 18px;
+  --lg: 26px;
+  --xl: 36px;
+  --section: clamp(48px, 7vh, 96px);
+  --title: clamp(4rem, 8.6vw, 7.5rem);
+  --tracking: .13em;
+  --tight: -.065em;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--white);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box }
+body, h1, p, ul { margin: 0 }
+a { color: inherit; text-decoration: none }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: var(--xs) }
+
+.container {
+  max-width: var(--width);
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg);
+  border-bottom: var(--line);
+}
+
+.bar, nav, .actions, .eyebrow, .stats li {
+  display: flex;
+  align-items: center;
+}
+
+.bar {
+  height: var(--header);
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: var(--tracking);
+}
+
+nav, .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: var(--tracking);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+nav { gap: var(--xl); color: var(--muted) }
+nav a:hover { color: var(--white) }
+.burger { display: none }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--md);
+  min-height: 54px;
+  padding-inline: var(--lg);
+  border: var(--outline);
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.booking {
+  order: 1;
+  min-height: 42px;
+  font-size: 14px;
+  padding-inline: var(--md);
+}
+
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.button:hover { border-color: var(--white) }
+.primary:hover { background: var(--white) }
+
+main {
+  background: radial-gradient(ellipse at 82% 38%, #1b1c20, var(--panel) 34%, var(--bg) 68%);
+}
+
+.hero {
+  min-height: 92vh;
+  min-height: 92svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.intro { margin-block: auto; padding-block: var(--section) }
+.eyebrow { gap: var(--sm); color: var(--accent) }
+.eyebrow::before {
+  content: '';
+  width: var(--xl);
+  height: 1px;
+  background: currentColor;
+}
+
+h1 {
+  margin-block: var(--lg);
+  font-size: var(--title);
+  line-height: .98;
+  letter-spacing: var(--tight);
+  white-space: pre-line;
+}
+
+h1::after { content: ''; display: inline-block; width: .1em; height: .1em; background: var(--accent) }
+
+.subtitle {
+  max-width: 56ch;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.actions { gap: var(--sm); margin-top: var(--xl) }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: var(--line);
+  padding: var(--xl) 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stats li { gap: var(--md) }
+.stats li + li { border-left: var(--line); padding-left: var(--edge) }
+.stats strong {
+  font-size: clamp(1.6rem, 3.2vw, 3rem);
+  letter-spacing: var(--tight);
+  line-height: 1.1;
+  color: var(--white);
+  font-weight: 600;
+}
+
+@media (width < 1024px) {
+  :root { --header: 72px }
+  .bar { gap: var(--sm) }
+  .booking { margin-left: auto; order: 0 }
+  .burger {
+    display: grid;
+    place-content: center;
+    gap: var(--xs);
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .burger span { width: 24px; height: 2px; background: var(--white) }
+  .burger[aria-expanded=true] span { background: var(--accent) }
+  nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--panel);
+    border-bottom: var(--line);
+    padding: var(--sm) var(--edge);
+    gap: 0;
+  }
+  nav.open { display: grid }
+  nav a { padding-block: var(--md); color: var(--white) }
+  .stats li { align-items: start; flex-direction: column; gap: var(--xs) }
+}
+
+@media (width < 640px) {
+  :root {
+    --header: 64px;
+    --title: clamp(2rem, 12.6vw, 4.5rem);
+    --xl: 28px;
+    --lg: 20px;
+    --tracking: .08em;
+  }
+  .bar { gap: var(--xs) }
+  .brand { font-size: clamp(10px, 3vw, 14px) }
+  .booking { padding-inline: var(--xs); font-size: 12px }
+  .actions { display: grid }
+  .stats { font-size: 12px; grid-template-columns: 1.3fr 1fr 1fr }
+  .stats li + li { padding-left: var(--sm) }
+}
