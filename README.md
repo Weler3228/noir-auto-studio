@@ -1,16 +1,50 @@
-# React + Vite
+# NOIR AUTO STUDIO
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A premium automotive detailing website concept for a fictional studio in Poznań, Poland. Built as a frontend portfolio project with a focus on editorial design, responsive layouts and practical user interactions.
 
-Currently, two official plugins are available:
+**[Live demo](https://noir-auto-studio-omega.vercel.app/)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Cinematic hero section with an interactive image slider
+- Expandable service descriptions and pricing
+- Asymmetrical automotive gallery with fullscreen viewing and keyboard navigation
+- Responsive layouts and subtle animations
+- Demonstration contact form
+- Polish-language content managed in `src/content.js`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- React
+- Vite
+- CSS (custom properties, responsive layouts)
+- Vercel
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally
+
+Requires Node.js and npm.
+
+```bash
+git clone https://github.com/Weler3228/noir-auto-studio.git
+cd noir-auto-studio
+npm install
+npm run dev
+```
+
+Open the local URL displayed in the terminal.
+
+## Production build
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+## About this project
+
+The design uses a dark monochromatic palette, a restrained metallic accent, expressive typography and automotive photography.
+
+Developed with AI-assisted coding and iterative design review.
+
+NOIR AUTO STUDIO is a fictional brand. Images and prices are illustrative. This is a frontend-only demonstration: the contact form does not send or store submitted information. No backend or database is connected.
